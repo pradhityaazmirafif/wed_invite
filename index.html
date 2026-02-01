@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation </title>
+
+<!-- GSAP -->
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/TextPlugin.min.js"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+    height:100%;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d1b0f 100%);
+    color:#3f2f22;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+body {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+/* ===== RESPONSIVE CONTAINER ===== */
+.container {
+    width:100%;
+    max-width:1200px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+}
+
+/* ===== REELS FRAME - MOBILE 9:16 ===== */
+.reels-frame{
+    width:100%;
+    max-width:420px;
+    aspect-ratio:9/16;
+    background: linear-gradient(180deg, #f6f1eb 0%, #f9f5ef 50%, #f6f1eb 100%);
+    overflow-y:auto;
+    overflow-x:hidden;
+    border-radius:26px;
+    box-shadow:0 0 60px rgba(168, 124, 77, 0.3),
+               0 0 100px rgba(0,0,0,.6),
+               inset 0 0 20px rgba(255,255,255,.1);
+    scroll-snap-type:y mandatory;
+    position:relative;
+    z-index:1;
+}
+.reels-frame::-webkit-scrollbar{
+    width:6px;
+}
+.reels-frame::-webkit-scrollbar-track {
+    background:rgba(139, 94, 60, 0.1);
+    border-radius:10px;
+}
+.reels-frame::-webkit-scrollbar-thumb {
+    background:linear-gradient(135deg, #8b5e3c, #a87c4d);
+    border-radius:10px;
+}
+
+/* ===== DESKTOP LAYOUT ===== */
+.desktop-layout {
+    display:none;
+    width:100%;
+    max-width:1200px;
+    min-height:700px;
+    background: linear-gradient(180deg, #f6f1eb 0%, #f9f5ef 50%, #f6f1eb 100%);
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 0 60px rgba(168, 124, 77, 0.3),
+               0 0 100px rgba(0,0,0,.6),
+               inset 0 0 20px rgba(255,255,255,.1);
+    position:relative;
+}
+
+/* ===== MEDIA QUERIES ===== */
+@media (min-width: 768px) {
+    .reels-frame {
+        display:none;
+    }
+    
+    .desktop-layout {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:auto;
+        gap:0;
+    }
+}
+
+@media (max-width: 767px) {
+    .desktop-layout {
+        display:none;
+    }
+    
+    .reels-frame {
+        display:block;
+    }
+    
+    .mobile-only {
+        display:block;
+    }
+    
+    .desktop-only {
+        display:none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .desktop-layout {
+        grid-template-columns:1.2fr 0.8fr;
+        min-height:800px;
+    }
+}
+
+/* ===== SCENE/SECTION COMMON STYLES ===== */
+section, .desktop-section{
+    height:100%;
+    scroll-snap-align:start;
+    padding:40px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Background decorative elements */
+section::before, .desktop-section::before {
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;bottom:0;
+    background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238b5e3c' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity:0.3;
+    z-index:-1;
+}
+
+/* HERO SECTION */
+.hero, .desktop-hero{
+    background: linear-gradient(135deg,#c9a77d,#f5efe6,#e8d8c3);
+    position:relative;
+}
+
+.hero::after, .desktop-hero::after {
+    content:'❦';
+    position:absolute;
+    font-size:60px;
+    color:#8b5e3c;
+    opacity:0.1;
+    top:10%;left:10%;
+    animation:float 8s ease-in-out infinite;
+}
+
+.hero::before, .desktop-hero::before {
+    content:'❦';
+    position:absolute;
+    font-size:40px;
+    color:#8b5e3c;
+    opacity:0.1;
+    bottom:10%;right:10%;
+    animation:float 10s ease-in-out infinite reverse;
+}
+
+/* CARD STYLES */
+.card{
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(15px) saturate(180%);
+    border-radius:28px;
+    padding:25px 20px;
+    max-width:380px;
+    width:100%;
+    box-shadow:0 30px 70px rgba(0,0,0,.25),
+               inset 0 1px 0 rgba(255,255,255,.6),
+               0 0 0 1px rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.3);
+    position:relative;
+    z-index:2;
+}
+
+.desktop-card {
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(15px) saturate(180%);
+    border-radius:28px;
+    padding:35px 30px;
+    width:100%;
+    max-width:500px;
+    box-shadow:0 30px 70px rgba(0,0,0,.25),
+               inset 0 1px 0 rgba(255,255,255,.6),
+               0 0 0 1px rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.3);
+    position:relative;
+    z-index:2;
+}
+
+.hero-card h1, .desktop-hero-card h1 {
+    font-family:'Dancing Script',cursive;
+    font-size:2.8rem;
+    color:#8b5e3c;
+    margin:15px 0;
+    text-shadow:2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.desktop-hero-card h1 {
+    font-size:3.5rem;
+}
+
+.hero-card h2, .desktop-hero-card h2 {
+    font-size:1.2rem;
+    color:#5d4037;
+    margin-bottom:15px;
+    line-height:1.5;
+    white-space:pre-line;
+}
+
+.desktop-hero-card h2 {
+    font-size:1.4rem;
+    margin-bottom:20px;
+}
+
+.hero-card p, .desktop-hero-card p {
+    font-style:italic;
+    color:#795548;
+    margin-top:10px;
+    font-size:1.1rem;
+}
+
+.desktop-hero-card p {
+    font-size:1.3rem;
+    margin-top:15px;
+}
+
+/* ===== VIDEO CONTAINERS - PORTRAIT ===== */
+/* Mobile Video Container */
+.video-container {
+    position:relative;
+    width:100%;
+    margin-bottom:15px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+    border:3px solid rgba(255,255,255,.5);
+}
+
+.video-container video {
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:18px;
+}
+
+/* Desktop Video Container - Tetap Portrait */
+.desktop-video-container {
+    position:relative;
+    width:100%;
+    max-width:320px; /* Lebih kecil untuk desktop */
+    margin:0 auto 25px;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    border:3px solid rgba(255,255,255,.5);
+}
+
+.desktop-video-container video {
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:20px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:14px 36px;
+    background: linear-gradient(135deg, #8b5e3c, #a87c4d);
+    color:white;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:500;
+    letter-spacing:0.5px;
+    transition:all 0.3s ease;
+    box-shadow:0 8px 20px rgba(139, 94, 60, 0.3);
+    border:none;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    font-size:0.95rem;
+}
+
+.btn:hover {
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(139, 94, 60, 0.4);
+    background: linear-gradient(135deg, #9d6b42, #b5895e);
+}
+
+.btn:active {
+    transform:translateY(0);
+}
+
+.btn::after {
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;bottom:0;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform:translateX(-100%);
+}
+
+.btn:hover::after {
+    animation:shimmer 1.5s infinite;
+}
+
+.desktop-btn {
+    padding:16px 42px;
+    font-size:1rem;
+    margin:10px 5px;
+}
+
+/* MUSIC */
+.music-btn{
+    position:fixed;
+    bottom:25px;right:25px;
+    width:60px;height:60px;
+    border-radius:50%;
+    background: linear-gradient(135deg, #8b5e3c, #a87c4d);
+    color:white;
+    font-size:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:999;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+    transition:all 0.3s ease;
+    border:2px solid rgba(255,255,255,0.2);
+}
+
+.music-btn:hover {
+    transform:scale(1.1);
+    box-shadow:0 12px 30px rgba(0,0,0,0.4);
+}
+
+.music-btn.pulse {
+    animation:pulse 2s infinite;
+}
+
+/* COUNTDOWN */
+.countdown{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+.time{
+    background:white;
+    padding:15px 8px;
+    border-radius:18px;
+    min-width:70px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15),
+               inset 0 -3px 0 rgba(139, 94, 60, 0.2);
+    border:1px solid rgba(139, 94, 60, 0.1);
+    transition:transform 0.3s ease;
+}
+
+.time:hover {
+    transform:translateY(-5px);
+}
+
+.time span {
+    display:block;
+    font-size:1.8rem;
+    font-weight:600;
+    color:#8b5e3c;
+    line-height:1.2;
+}
+
+.time small {
+    font-size:0.8rem;
+    color:#795548;
+    margin-top:5px;
+    display:block;
+}
+
+.desktop-countdown {
+    gap:15px;
+}
+
+.desktop-countdown .time {
+    min-width:80px;
+    padding:18px 10px;
+}
+
+.desktop-countdown .time span {
+    font-size:2.2rem;
+}
+
+/* ACARA SECTION */
+#acara, .desktop-acara {
+    background: linear-gradient(135deg, #f0e6d6, #f8f3ea);
+}
+
+#acara h1, .desktop-acara h1 {
+    font-family:'Dancing Script',cursive;
+    font-size:2.5rem;
+    color:#8b5e3c;
+    margin-bottom:10px;
+}
+
+.desktop-acara h1 {
+    font-size:3rem;
+}
+
+#acara p, .desktop-acara p {
+    font-size:1.2rem;
+    color:#5d4037;
+    margin-bottom:20px;
+}
+
+.desktop-acara p {
+    font-size:1.3rem;
+}
+
+/* GALLERY */
+.gallery-section, .desktop-gallery {
+    background: linear-gradient(135deg, #f8f3ea, #f0e6d6);
+}
+
+.gallery-section h1, .desktop-gallery h1 {
+    font-family:'Dancing Script',cursive;
+    font-size:2.5rem;
+    color:#8b5e3c;
+    margin-bottom:20px;
+}
+
+.desktop-gallery h1 {
+    font-size:3rem;
+    margin-bottom:30px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.desktop-gallery-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    max-width:500px;
+    margin:0 auto;
+}
+
+.gallery img, .desktop-gallery-grid img{
+    width:100%;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    transition:all 0.5s ease;
+    cursor:pointer;
+    border:3px solid rgba(255,255,255,0.8);
+}
+
+.gallery img:hover, .desktop-gallery-grid img:hover {
+    transform:scale(1.05);
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    z-index:10;
+    position:relative;
+}
+
+/* GUESTBOOK */
+.guestbook-section, .desktop-guestbook {
+    background: linear-gradient(135deg, #f0e6d6, #f8f3ea);
+}
+
+.guestbook-section h1, .desktop-guestbook h1 {
+    font-family:'Dancing Script',cursive;
+    font-size:2.5rem;
+    color:#8b5e3c;
+    margin-bottom:20px;
+}
+
+.desktop-guestbook h1 {
+    font-size:3rem;
+    margin-bottom:30px;
+}
+
+form{
+    max-width:350px;
+    margin:auto;
+    background:rgba(255,255,255,0.9);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+.desktop-form {
+    max-width:400px;
+    padding:30px;
+}
+
+input,textarea{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(139, 94, 60, 0.3);
+    margin-bottom:15px;
+    font-family:'Poppins',sans-serif;
+    font-size:1rem;
+    background:rgba(255,255,255,0.8);
+    transition:all 0.3s ease;
+}
+
+.desktop-form input, .desktop-form textarea {
+    padding:16px;
+    font-size:1.1rem;
+}
+
+input:focus, textarea:focus {
+    outline:none;
+    border-color:#8b5e3c;
+    box-shadow:0 0 0 3px rgba(139, 94, 60, 0.2);
+}
+
+.guest{
+    background:white;
+    padding:15px;
+    border-radius:16px;
+    margin-bottom:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    border-left:4px solid #8b5e3c;
+    animation:fadeIn 0.5s ease;
+    text-align:left;
+}
+
+.guest b {
+    color:#8b5e3c;
+    display:block;
+    margin-bottom:5px;
+}
+
+.desktop-guest {
+    padding:18px;
+    margin-bottom:15px;
+}
+
+/* DESKTOP SIDEBAR */
+.desktop-sidebar {
+    background: linear-gradient(180deg, #8b5e3c 0%, #a87c4d 50%, #8b5e3c 100%);
+    padding:40px 25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.sidebar-content {
+    max-width:400px;
+    width:100%;
+}
+
+.sidebar-title {
+    font-family:'Great Vibes', cursive;
+    font-size:3rem;
+    margin-bottom:30px;
+    text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.sidebar-info {
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.sidebar-info h3 {
+    font-size:1.5rem;
+    margin-bottom:15px;
+    color:#f5efe6;
+}
+
+.sidebar-info p {
+    font-size:1.1rem;
+    line-height:1.6;
+    margin-bottom:10px;
+}
+
+.sidebar-quran {
+    font-style:italic;
+    font-size:1rem;
+    margin-top:20px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+/* ANIMATIONS */
+@keyframes float {
+    0%, 100% { transform:translateY(0) rotate(0deg); }
+    50% { transform:translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse {
+    0% { box-shadow:0 0 0 0 rgba(139, 94, 60, 0.7); }
+    70% { box-shadow:0 0 0 15px rgba(139, 94, 60, 0); }
+    100% { box-shadow:0 0 0 0 rgba(139, 94, 60, 0); }
+}
+
+@keyframes shimmer {
+    100% { transform:translateX(100%); }
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(10px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes confetti {
+    0% { transform:translateY(-100px) rotate(0deg); opacity:1; }
+    100% { transform:translateY(800px) rotate(360deg); opacity:0; }
+}
+
+/* FLOATING ELEMENTS */
+.floating-heart {
+    position:absolute;
+    font-size:20px;
+    color:#8b5e3c;
+    opacity:0.7;
+    z-index:0;
+    pointer-events:none;
+}
+
+/* LOADING */
+.loading {
+    position:fixed;
+    top:0;left:0;right:0;bottom:0;
+    background:#f6f1eb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+    flex-direction:column;
+}
+
+.loading h2 {
+    font-family:'Dancing Script',cursive;
+    font-size:2.5rem;
+    color:#8b5e3c;
+    margin-top:20px;
+}
+
+.spinner {
+    width:60px;
+    height:60px;
+    border:5px solid rgba(139, 94, 60, 0.2);
+    border-top:5px solid #8b5e3c;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform:rotate(0deg); }
+    100% { transform:rotate(360deg); }
+}
+
+/* PROGRESS INDICATOR - MOBILE ONLY */
+.progress-indicator {
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:8px;
+    z-index:100;
+}
+
+.progress-dot {
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:rgba(139, 94, 60, 0.3);
+    transition:all 0.3s ease;
+}
+
+.progress-dot.active {
+    background:#8b5e3c;
+    transform:scale(1.2);
+}
+
+/* DESKTOP NAVIGATION */
+.desktop-nav {
+    position:absolute;
+    top:20px;
+    right:20px;
+    display:flex;
+    gap:15px;
+    z-index:100;
+}
+
+.desktop-nav-btn {
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.3);
+    color:#8b5e3c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.desktop-nav-btn:hover {
+    background:#8b5e3c;
+    color:white;
+    transform:scale(1.1);
+}
+
+/* GUEST LIST CONTAINER */
+.guest-list-container {
+    max-height:300px;
+    overflow-y:auto;
+    padding-right:10px;
+    margin-top:20px;
+}
+
+.guest-list-container::-webkit-scrollbar {
+    width:6px;
+}
+
+.guest-list-container::-webkit-scrollbar-track {
+    background:rgba(139, 94, 60, 0.1);
+    border-radius:10px;
+}
+
+.guest-list-container::-webkit-scrollbar-thumb {
+    background:linear-gradient(135deg, #8b5e3c, #a87c4d);
+    border-radius:10px;
+}
+
+/* COUPLE NAMES */
+.couple-names {
+    font-family:'Great Vibes', cursive;
+    font-size:2rem;
+    color:#8b5e3c;
+    margin:10px 0;
+}
+
+.desktop-couple-names {
+    font-size:2.5rem;
+    margin:15px 0;
+}
+
+/* UTILITY CLASSES */
+.mobile-only {
+    display:block;
+}
+
+.desktop-only {
+    display:none;
+}
+
+@media (min-width: 768px) {
+    .mobile-only {
+        display:none;
+    }
+    
+    .desktop-only {
+        display:block;
+    }
+}
+
+/* DESKTOP MAIN CONTENT */
+.desktop-main-content {
+    padding:40px;
+    overflow-y:auto;
+    height:100%;
+}
+
+.desktop-main-content::-webkit-scrollbar {
+    width:8px;
+}
+
+.desktop-main-content::-webkit-scrollbar-track {
+    background:rgba(139, 94, 60, 0.1);
+    border-radius:10px;
+}
+
+.desktop-main-content::-webkit-scrollbar-thumb {
+    background:linear-gradient(135deg, #8b5e3c, #a87c4d);
+    border-radius:10px;
+}
+
+/* SECTION CONTENT */
+.section-content {
+    max-width:800px;
+    margin:0 auto;
+    padding:20px 0;
+}
+
+/* DESKTOP HERO CONTENT - Adjust for portrait video */
+.desktop-hero-content {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 480px) {
+    .hero-card h1, .gallery-section h1, .guestbook-section h1, #acara h1 {
+        font-size:2.2rem;
+    }
+    
+    .time {
+        min-width:60px;
+        padding:12px 6px;
+    }
+    
+    .time span {
+        font-size:1.5rem;
+    }
+    
+    .btn {
+        padding:12px 30px;
+        font-size:0.9rem;
+    }
+    
+    form {
+        padding:20px;
+    }
+    
+    .video-container {
+        max-width:280px;
+        margin:0 auto 15px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .desktop-video-container {
+        max-width:280px;
+    }
+    
+    .desktop-card {
+        padding:30px 25px;
+    }
+    
+    .desktop-hero-card h1 {
+        font-size:3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .desktop-layout {
+        max-width:1400px;
+    }
+    
+    .desktop-main-content {
+        padding:50px;
+    }
+    
+    .desktop-sidebar {
+        padding:50px 30px;
+    }
+    
+    .desktop-video-container {
+        max-width:350px;
+    }
+}
+
+/* SECTION NAVIGATION FOR DESKTOP */
+.desktop-section-nav {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.desktop-section-btn {
+    padding:10px 20px;
+    background:rgba(139, 94, 60, 0.1);
+    border:2px solid #8b5e3c;
+    color:#8b5e3c;
+    border-radius:25px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    font-weight:500;
+}
+
+.desktop-section-btn:hover,
+.desktop-section-btn.active {
+    background:#8b5e3c;
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* VIDEO CONTROLS */
+.video-controls {
+    position:absolute;
+    bottom:10px;
+    right:10px;
+    z-index:10;
+}
+
+.video-play-btn {
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:rgba(139, 94, 60, 0.8);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    border:2px solid white;
+    font-size:1.2rem;
+    transition:all 0.3s ease;
+}
+
+.video-play-btn:hover {
+    background:#8b5e3c;
+    transform:scale(1.1);
+}
+
+/* WEDDING DATE */
+.wedding-date {
+    font-size:1.3rem;
+    color:#795548;
+    font-weight:500;
+    margin:5px 0;
+}
+
+.desktop-wedding-date {
+    font-size:1.5rem;
+}
+
+/* VIDEO FALLBACK */
+.video-fallback {
+    width:100%;
+    height:auto;
+    border-radius:20px;
+    background:linear-gradient(135deg, #8b5e3c, #a87c4d);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:1.2rem;
+    padding:40px;
+    text-align:center;
+}
+
+/* SPECIAL MESSAGE */
+.special-message {
+    font-style:italic;
+    color:#795548;
+    margin:15px 0;
+    font-size:1.1rem;
+    line-height:1.5;
+}
+
+.desktop-special-message {
+    font-size:1.2rem;
+    margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading" id="loading">
+    <div class="spinner"></div>
+    <h2>Loading Invitation...</h2>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3">
+</audio>
+<div class="music-btn" onclick="toggleMusic()">
+    <i class="fas fa-music"></i>
+</div>
+
+<!-- ===== MOBILE VERSION (REELS FRAME) ===== -->
+<div class="reels-frame" id="reelsFrame">
+    <!-- PROGRESS INDICATOR - MOBILE ONLY -->
+    <div class="progress-indicator mobile-only" id="progressIndicator">
+        <div class="progress-dot active" data-section="0"></div>
+        <div class="progress-dot" data-section="1"></div>
+        <div class="progress-dot" data-section="2"></div>
+        <div class="progress-dot" data-section="3"></div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="card hero-card">
+            <div class="video-container">
+                <video autoplay muted loop playsinline id="mobileVideo">
+                    <source src="wedding.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-controls">
+                    <div class="video-play-btn" onclick="toggleVideo('mobileVideo')">
+                        <i class="fas fa-volume-mute"></i>
+                    </div>
+                </div>
+            </div>
+            <h2 id="guestName"></h2>
+            <h1>Wedding Invitation</h1>
+            <p class="special-message"><i>Mengundang Anda untuk hadir dalam perayaan pernikahan kami</i></p>
+            <div style="margin-top:15px;">
+                <div class="couple-names">Pradhit & Carmen</div>
+                <div class="wedding-date">26 Juli 2026</div>
+                <div style="margin-top:10px; font-size:0.9rem; color:#8b5e3c;">
+                    "Dan Kami jadikan di antara mereka rasa kasih dan sayang"<br>(QS. Ar-Rum: 21)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACARA -->
+    <section id="acara" class="acara-section">
+        <div>
+            <h1>Akad Nikah</h1>
+            <p>26 Juli 2026 • 17.00 WIB</p>
+            <p style="font-size:1rem; margin-top:5px; color:#8b5e3c; font-weight:500;">
+                <i class="fas fa-map-marker-alt"></i> Grand Ballroom, Hotel Santika Premiere
+            </p>
+
+            <div class="countdown" id="countdown"></div>
+
+            <div style="margin-top:25px;">
+                <a href="https://maps.app.goo.gl/8FskWGnVLhWZRJ1w8" target="_blank" class="btn">
+                    <i class="fas fa-map-marker-alt"></i> Google Maps
+                </a>
+                <br><br>
+                <a id="rsvp" class="btn">
+                    <i class="fab fa-whatsapp"></i> Konfirmasi Kehadiran
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section">
+        <div>
+            <h1>Galeri Foto</h1>
+            <p style="color:#795548; margin-bottom:20px;">Kenangan indah perjalanan kami</p>
+            <div class="gallery">
+                <img src="foto1.png" alt="Foto Prewedding 1">
+                <img src="foto2.png" alt="Foto Prewedding 2">
+                <img src="foto3.png" alt="Foto Prewedding 3">
+                <img src="foto4.png" alt="Foto Prewedding 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- GUESTBOOK -->
+    <section class="guestbook-section">
+        <div>
+            <h1>Buku Tamu</h1>
+            <p style="color:#795548; margin-bottom:20px;">Tuliskan ucapan & doa untuk kami</p>
+            
+            <form onsubmit="saveGuest(event)">
+                <input id="name" placeholder="Nama Anda" required>
+                <textarea id="message" placeholder="Ucapan & Doa" rows="4" required></textarea>
+                <button class="btn" type="submit">
+                    <i class="fas fa-paper-plane"></i> Kirim Ucapan
+                </button>
+            </form>
+            
+            <div id="guestList" class="guest-list-container"></div>
+        </div>
+    </section>
+</div>
+
+<!-- ===== DESKTOP VERSION ===== -->
+<div class="desktop-layout" id="desktopLayout">
+    <!-- SIDEBAR -->
+    <div class="desktop-sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-title">Pradhit & Carmen</div>
+            
+            <div class="sidebar-info">
+                <h3>Akad Nikah</h3>
+                <p><i class="fas fa-calendar-alt"></i> 26 Juli 2026</p>
+                <p><i class="fas fa-clock"></i> 17.00 WIB</p>
+                <p><i class="fas fa-map-marker-alt"></i> Grand Ballroom</p>
+                <p>VHS 65 Building</p>
+            </div>
+            
+            <div class="sidebar-info">
+                <h3>Informasi</h3>
+                <p><i class="fas fa-user-friends"></i> Dress Code: Formal</p>
+                <p><i class="fas fa-reply"></i> RSVP: 1 Minggu sebelum acara</p>
+                <p><i class="fas fa-palette"></i> Tema: Gold & Ivory</p>
+            </div>
+            
+            <div class="sidebar-quran">
+                "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenang dan tenteram kepadanya." (QS. Ar-Rum: 21)
+            </div>
+            
+            <div style="margin-top:30px;">
+                <div class="countdown desktop-countdown" id="desktopCountdown"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="desktop-main-content" id="desktopMainContent">
+        <!-- DESKTOP NAVIGATION -->
+        <div class="desktop-nav">
+            <div class="desktop-nav-btn" onclick="showDesktopSection('hero')">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="desktop-nav-btn" onclick="showDesktopSection('acara')">
+                <i class="fas fa-calendar"></i>
+            </div>
+            <div class="desktop-nav-btn" onclick="showDesktopSection('gallery')">
+                <i class="fas fa-images"></i>
+            </div>
+            <div class="desktop-nav-btn" onclick="showDesktopSection('guestbook')">
+                <i class="fas fa-book"></i>
+            </div>
+        </div>
+
+        <!-- SECTION NAVIGATION -->
+        <div class="desktop-section-nav">
+            <button class="desktop-section-btn active" onclick="showDesktopSection('hero')">Undangan</button>
+            <button class="desktop-section-btn" onclick="showDesktopSection('acara')">Acara</button>
+            <button class="desktop-section-btn" onclick="showDesktopSection('gallery')">Galeri</button>
+            <button class="desktop-section-btn" onclick="showDesktopSection('guestbook')">Buku Tamu</button>
+        </div>
+
+        <!-- HERO SECTION -->
+        <div class="section-content desktop-section desktop-hero" id="desktopHero">
+            <div class="desktop-card desktop-hero-card">
+                <div class="desktop-video-container">
+                    <video autoplay muted loop playsinline id="desktopVideo">
+                        <source src="wedding.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-controls">
+                        <div class="video-play-btn" onclick="toggleVideo('desktopVideo')">
+                            <i class="fas fa-volume-mute"></i>
+                        </div>
+                    </div>
+                </div>
+                <h2 id="desktopGuestName"></h2>
+                <h1>Wedding Invitation</h1>
+                <p class="desktop-special-message"><i>Mengundang Anda untuk hadir dalam perayaan pernikahan kami</i></p>
+                <div style="margin-top:25px;">
+                    <div class="desktop-couple-names">Pradhit & Carmen</div>
+                    <div class="desktop-wedding-date">26 Juli 2026</div>
+                    <div style="margin-top:15px; font-size:1rem; color:#8b5e3c; line-height:1.4;">
+                        "Semoga Allah memberkahi pernikahan ini<br>dan menjadikannya sumber ketenangan, cinta, dan kasih sayang."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACARA SECTION -->
+        <div class="section-content desktop-section desktop-acara" id="desktopAcara" style="display:none;">
+            <div>
+                <h1>Akad Nikah</h1>
+                <p>26 Juli 2026 • 17.00 WIB</p>
+                <p style="font-size:1.2rem; margin-top:10px; color:#8b5e3c; font-weight:500;">
+                    <i class="fas fa-map-marker-alt"></i> Grand Ballroom, VHS 65 Building
+                </p>
+
+                <div class="countdown desktop-countdown" id="desktopCountdown2"></div>
+
+                <div style="margin-top:30px;">
+                    <a href="https://maps.app.goo.gl/8FskWGnVLhWZRJ1w8" target="_blank" class="btn desktop-btn">
+                        <i class="fas fa-map-marked-alt"></i> Buka Peta Lokasi
+                    </a>
+                    <a id="desktopRsvp" class="btn desktop-btn">
+                        <i class="fab fa-whatsapp"></i> Konfirmasi via WhatsApp
+                    </a>
+                </div>
+
+                <div style="margin-top:40px; background:rgba(255,255,255,0.9); padding:30px; border-radius:20px; max-width:600px; margin:40px auto 0;">
+                    <h3 style="color:#8b5e3c; margin-bottom:20px; font-size:1.8rem;">Jadwal Acara</h3>
+                    <div style="text-align:left; display:grid; grid-template-columns:1fr; gap:15px;">
+                        <div style="display:flex; align-items:center; gap:15px; padding:10px; background:rgba(139, 94, 60, 0.05); border-radius:10px;">
+                            <div style="width:40px; height:40px; background:#8b5e3c; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div>
+                                <strong>16.00 - 16.30</strong>
+                                <p style="margin-top:5px; color:#5d4037;">Registrasi Tamu</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display:flex; align-items:center; gap:15px; padding:10px; background:rgba(139, 94, 60, 0.05); border-radius:10px;">
+                            <div style="width:40px; height:40px; background:#8b5e3c; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-pray"></i>
+                            </div>
+                            <div>
+                                <strong>16.30 - 17.00</strong>
+                                <p style="margin-top:5px; color:#5d4037;">Persiapan Akad</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display:flex; align-items:center; gap:15px; padding:10px; background:rgba(139, 94, 60, 0.05); border-radius:10px;">
+                            <div style="width:40px; height:40px; background:#8b5e3c; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div>
+                                <strong>17.00 - 18.00</strong>
+                                <p style="margin-top:5px; color:#5d4037;">Prosesi Akad Nikah</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display:flex; align-items:center; gap:15px; padding:10px; background:rgba(139, 94, 60, 0.05); border-radius:10px;">
+                            <div style="width:40px; height:40px; background:#8b5e3c; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-glass-cheers"></i>
+                            </div>
+                            <div>
+                                <strong>18.00 - 20.00</strong>
+                                <p style="margin-top:5px; color:#5d4037;">Resepsi & Ramah Tamah</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GALLERY SECTION -->
+        <div class="section-content desktop-section desktop-gallery" id="desktopGallery" style="display:none;">
+            <div>
+                <h1>Galeri Foto</h1>
+                <p style="color:#795548; margin-bottom:30px;">Kenangan indah perjalanan cinta kami</p>
+                <div class="desktop-gallery-grid">
+                    <img src="foto1.png" alt="Foto Prewedding 1">
+                    <img src="foto2.png" alt="Foto Prewedding 2">
+                    <img src="foto3.png" alt="Foto Prewedding 3">
+                    <img src="foto4.png" alt="Foto Prewedding 4">
+                </div>
+                <div style="margin-top:40px;">
+                    <p style="color:#795548; font-style:italic; font-size:1.2rem; max-width:600px; margin:0 auto;">
+                        "Cinta bukanlah tentang menemukan orang yang sempurna, tetapi belajar melihat orang yang tidak sempurna dengan cara yang sempurna."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GUESTBOOK SECTION -->
+        <div class="section-content desktop-section desktop-guestbook" id="desktopGuestbook" style="display:none;">
+            <div>
+                <h1>Buku Tamu</h1>
+                <p style="color:#795548; margin-bottom:30px;">Tuliskan ucapan & doa untuk kami</p>
+                
+                <form class="desktop-form" onsubmit="saveDesktopGuest(event)">
+                    <input id="desktopName" placeholder="Nama Lengkap Anda" required>
+                    <textarea id="desktopMessage" placeholder="Tuliskan ucapan dan doa terbaik Anda untuk kami..." rows="4" required></textarea>
+                    <button class="btn desktop-btn" type="submit">
+                        <i class="fas fa-paper-plane"></i> Kirim Ucapan
+                    </button>
+                </form>
+                
+                <div id="desktopGuestList" class="guest-list-container" style="max-height:400px;"></div>
+                
+                <div style="margin-top:30px; text-align:center; padding:20px; background:rgba(255,255,255,0.8); border-radius:15px;">
+                    <p style="color:#8b5e3c; font-weight:500;">
+                        Terima kasih atas doa dan ucapan baiknya.
+                    </p>
+                    <p style="color:#795548; margin-top:10px;">
+                        Semoga Allah membalas kebaikan Anda semua dengan berlipat ganda.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Initialize GSAP
+gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+// Hide loading screen after page loads
+window.addEventListener('load', function() {
+    setTimeout(() => {
+        gsap.to("#loading", {
+            opacity:0,
+            duration:0.8,
+            onComplete:() => {
+                document.getElementById("loading").style.display = "none";
+                
+                // Initialize based on device
+                if (window.innerWidth >= 768) {
+                    initDesktopVersion();
+                } else {
+                    initMobileVersion();
+                }
+            }
+        });
+    }, 1500);
+});
+
+// Check device on resize
+window.addEventListener('resize', function() {
+    if (window.innerWidth >= 768) {
+        document.getElementById('reelsFrame').style.display = 'none';
+        document.getElementById('desktopLayout').style.display = 'grid';
+        initDesktopVersion();
+    } else {
+        document.getElementById('reelsFrame').style.display = 'block';
+        document.getElementById('desktopLayout').style.display = 'none';
+        initMobileVersion();
+    }
+});
+
+// ===== VIDEO FUNCTIONS =====
+function toggleVideo(videoId) {
+    const video = document.getElementById(videoId);
+    const playBtn = video.nextElementSibling.querySelector('.video-play-btn i');
+    
+    if (video.muted) {
+        video.muted = false;
+        playBtn.className = "fas fa-volume-up";
+    } else {
+        video.muted = true;
+        playBtn.className = "fas fa-volume-mute";
+    }
+}
+
+// ===== MOBILE VERSION FUNCTIONS =====
+function initMobileVersion() {
+    createFloatingHearts();
+    animateMobileEntrance();
+    setupMobileScroll();
+    setupVideoControls();
+}
+
+function setupVideoControls() {
+    const mobileVideo = document.getElementById('mobileVideo');
+    const playBtn = document.querySelector('#mobileVideo + .video-controls .video-play-btn i');
+    
+    if (mobileVideo) {
+        mobileVideo.addEventListener('loadeddata', function() {
+            // Video loaded successfully
+            console.log('Mobile video loaded');
+        });
+        
+        mobileVideo.addEventListener('error', function() {
+            // Video error, show fallback
+            console.log('Mobile video error');
+            const container = mobileVideo.parentElement;
+            container.innerHTML = `
+                <div class="video-fallback">
+                    <div>
+                        <i class="fas fa-heart" style="font-size:3rem; margin-bottom:15px;"></i>
+                        <p>Rizki & Ani</p>
+                        <p>26 Juli 2026</p>
+                    </div>
+                </div>
+            `;
+        });
+    }
+}
+
+function animateMobileEntrance() {
+    // Animate hero section
+    gsap.from(".hero-card", {
+        duration: 1.5,
+        y: 50,
+        opacity: 0,
+        scale: 0.9,
+        ease: "back.out(1.7)",
+        delay: 0.3
+    });
+    
+    // Animate video
+    gsap.from(".video-container", {
+        duration: 1.2,
+        scale: 1.1,
+        opacity: 0,
+        delay: 0.5,
+        ease: "power3.out"
+    });
+    
+    // Animate title with typewriter effect
+    const title = document.querySelector(".hero-card h1");
+    const originalText = title.textContent;
+    title.textContent = "";
+    
+    gsap.to(title, {
+        duration: 2,
+        text: originalText,
+        ease: "none",
+        delay: 0.8
+    });
+}
+
+function setupMobileScroll() {
+    const sections = document.querySelectorAll("section");
+    const dots = document.querySelectorAll(".progress-dot");
+    const frame = document.querySelector(".reels-frame");
+
+    frame.addEventListener("scroll", () => {
+        const scrollPos = frame.scrollTop;
+        const frameHeight = frame.clientHeight;
+        
+        sections.forEach((section, index) => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (scrollPos >= sectionTop - frameHeight/3 && 
+                scrollPos < sectionTop + sectionHeight - frameHeight/3) {
+                dots.forEach(dot => dot.classList.remove("active"));
+                dots[index].classList.add("active");
+                
+                if (!section.classList.contains("animated")) {
+                    section.classList.add("animated");
+                    gsap.from(section.querySelectorAll("h1, h2, p, .btn, .gallery, form"), {
+                        y: 30,
+                        opacity: 0,
+                        duration: 0.8,
+                        stagger: 0.1,
+                        ease: "power2.out"
+                    });
+                }
+            }
+        });
+    });
+
+    // Click on dots to scroll to section
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+            frame.scrollTo({
+                top: sections[index].offsetTop,
+                behavior: "smooth"
+            });
+        });
+    });
+}
+
+// ===== DESKTOP VERSION FUNCTIONS =====
+function initDesktopVersion() {
+    animateDesktopEntrance();
+    setupDesktopNavigation();
+    setupDesktopVideoControls();
+}
+
+function setupDesktopVideoControls() {
+    const desktopVideo = document.getElementById('desktopVideo');
+    const playBtn = document.querySelector('#desktopVideo + .video-controls .video-play-btn i');
+    
+    if (desktopVideo) {
+        desktopVideo.addEventListener('loadeddata', function() {
+            // Video loaded successfully
+            console.log('Desktop video loaded');
+            
+            // Adjust video container size based on video aspect ratio
+            const container = desktopVideo.parentElement;
+            const videoRatio = desktopVideo.videoWidth / desktopVideo.videoHeight;
+            
+            if (videoRatio < 0.7) { // Very portrait video
+                container.style.maxWidth = '280px';
+            } else if (videoRatio < 0.8) { // Portrait video
+                container.style.maxWidth = '300px';
+            } else { // Square-ish video
+                container.style.maxWidth = '320px';
+            }
+        });
+        
+        desktopVideo.addEventListener('error', function() {
+            // Video error, show fallback
+            console.log('Desktop video error');
+            const container = desktopVideo.parentElement;
+            container.innerHTML = `
+                <div class="video-fallback">
+                    <div>
+                        <i class="fas fa-heart" style="font-size:4rem; margin-bottom:20px;"></i>
+                        <p style="font-size:1.5rem; margin-bottom:10px;">Rizki & Ani</p>
+                        <p style="font-size:1.3rem;">26 Juli 2026</p>
+                        <p style="margin-top:15px; font-size:1rem;">Love Story Begins</p>
+                    </div>
+                </div>
+            `;
+        });
+    }
+}
+
+function animateDesktopEntrance() {
+    // Animate sidebar
+    gsap.from(".desktop-sidebar", {
+        duration: 1.5,
+        x: -100,
+        opacity: 0,
+        ease: "power3.out",
+        delay: 0.5
+    });
+    
+    // Animate main content
+    gsap.from(".desktop-main-content", {
+        duration: 1.5,
+        x: 100,
+        opacity: 0,
+        ease: "power3.out",
+        delay: 0.5
+    });
+    
+    // Animate hero card
+    gsap.from(".desktop-hero-card", {
+        duration: 1.2,
+        y: 50,
+        opacity: 0,
+        scale: 0.95,
+        delay: 1,
+        ease: "back.out(1.7)"
+    });
+}
+
+function setupDesktopNavigation() {
+    const sectionButtons = document.querySelectorAll('.desktop-section-btn');
+    const sections = {
+        'hero': document.getElementById('desktopHero'),
+        'acara': document.getElementById('desktopAcara'),
+        'gallery': document.getElementById('desktopGallery'),
+        'guestbook': document.getElementById('desktopGuestbook')
+    };
+
+    sectionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const sectionId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+            showDesktopSection(sectionId);
+        });
+    });
+}
+
+function showDesktopSection(sectionId) {
+    const sections = {
+        'hero': document.getElementById('desktopHero'),
+        'acara': document.getElementById('desktopAcara'),
+        'gallery': document.getElementById('desktopGallery'),
+        'guestbook': document.getElementById('desktopGuestbook')
+    };
+
+    // Update active button
+    document.querySelectorAll('.desktop-section-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('onclick').includes(sectionId)) {
+            btn.classList.add('active');
+        }
+    });
+
+    // Show selected section
+    Object.values(sections).forEach(section => {
+        section.style.display = 'none';
+    });
+    sections[sectionId].style.display = 'block';
+
+    // Scroll to top of main content
+    document.getElementById('desktopMainContent').scrollTop = 0;
+    
+    // Animate section entrance
+    setTimeout(() => {
+        gsap.from(sections[sectionId].querySelectorAll("h1, p, .btn, .desktop-gallery-grid, .desktop-form, .desktop-countdown"), {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power2.out"
+        });
+    }, 100);
+}
+
+// ===== COMMON FUNCTIONS (WORK FOR BOTH VERSIONS) =====
+
+/* MUSIC */
+let music = document.getElementById("music");
+let play = false;
+const musicBtn = document.querySelector(".music-btn");
+
+function toggleMusic() {
+    if (play) {
+        music.pause();
+        musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+        musicBtn.classList.remove("pulse");
+    } else {
+        music.play().catch(e => console.log("Autoplay prevented:", e));
+        musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        musicBtn.classList.add("pulse");
+    }
+    play = !play;
+}
+
+// Auto-play music with user interaction
+document.addEventListener("click", function initAudio() {
+    if (!play) {
+        music.play().then(() => {
+            musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            musicBtn.classList.add("pulse");
+            play = true;
+        }).catch(e => console.log("Autoplay prevented"));
+        document.removeEventListener("click", initAudio);
+    }
+});
+
+/* NAMA TAMU */
+const urlParams = new URLSearchParams(location.search);
+const to = urlParams.get("to") || "Saudara/i Terkasih";
+
+// Mobile guest name
+const guestName = document.getElementById("guestName");
+if (guestName) {
+    guestName.style.opacity = "0";
+    guestName.textContent = "Kepada Yth:\n" + to;
+    gsap.to(guestName, {
+        duration: 1,
+        opacity: 1,
+        delay: 1,
+        ease: "power2.out"
+    });
+}
+
+// Desktop guest name
+const desktopGuestName = document.getElementById("desktopGuestName");
+if (desktopGuestName) {
+    desktopGuestName.style.opacity = "0";
+    desktopGuestName.textContent = "Kepada Yth:\n" + to;
+    gsap.to(desktopGuestName, {
+        duration: 1,
+        opacity: 1,
+        delay: 1,
+        ease: "power2.out"
+    });
+}
+
+/* RSVP */
+const phoneNumber = "62895702630451";
+const message = `Halo, saya ${to} akan hadir di pernikahan Rizki & Ani pada 26 Juli 2026.`;
+
+// Mobile RSVP
+const rsvpBtn = document.getElementById("rsvp");
+if (rsvpBtn) {
+    rsvpBtn.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    rsvpBtn.addEventListener("click", function(e) {
+        gsap.to(this, {
+            scale: 0.9,
+            duration: 0.1,
+            yoyo: true,
+            repeat: 1
+        });
+    });
+}
+
+// Desktop RSVP
+const desktopRsvpBtn = document.getElementById("desktopRsvp");
+if (desktopRsvpBtn) {
+    desktopRsvpBtn.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    desktopRsvpBtn.addEventListener("click", function(e) {
+        gsap.to(this, {
+            scale: 0.95,
+            duration: 0.2,
+            yoyo: true,
+            repeat: 1
+        });
+    });
+}
+
+/* COUNTDOWN */
+const target = new Date("July 26, 2026 17:00:00").getTime();
+
+function updateCountdown(elementId) {
+    const countdownElement = document.getElementById(elementId);
+    if (!countdownElement) return;
+    
+    const now = new Date().getTime();
+    const distance = target - now;
+    
+    if (distance < 0) {
+        countdownElement.innerHTML = `
+            <div style="font-size:1.8rem; color:#8b5e3c; padding:20px;">
+                Acara telah dimulai! 🎉
+            </div>
+        `;
+        return;
+    }
+    
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    countdownElement.innerHTML = `
+        <div class="time">
+            <span>${days}</span>
+            <small>Hari</small>
+        </div>
+        <div class="time">
+            <span>${hours}</span>
+            <small>Jam</small>
+        </div>
+        <div class="time">
+            <span>${minutes}</span>
+            <small>Menit</small>
+        </div>
+        <div class="time">
+            <span>${seconds}</span>
+            <small>Detik</small>
+        </div>
+    `;
+    
+    // Animate countdown change
+    if (countdownElement.querySelectorAll(".time").length > 0) {
+        gsap.from(countdownElement.querySelectorAll(".time"), {
+            scale: 1.1,
+            duration: 0.5,
+            stagger: 0.1
+        });
+    }
+}
+
+// Update all countdown elements
+function updateAllCountdowns() {
+    updateCountdown("countdown");
+    updateCountdown("desktopCountdown");
+    updateCountdown("desktopCountdown2");
+}
+
+// Initial update
+updateAllCountdowns();
+
+// Update every second
+setInterval(updateAllCountdowns, 1000);
+
+/* GUESTBOOK - MOBILE */
+function saveGuest(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById("name").value;
+    const message = document.getElementById("message").value;
+    
+    if (!name.trim() || !message.trim()) return;
+    
+    saveGuestToStorage(name, message);
+    
+    // Reset form
+    e.target.reset();
+    
+    // Reload guest list
+    loadGuest("guestList");
+    
+    // Show success message
+    const submitBtn = e.target.querySelector(".btn");
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-check"></i> Terkirim!';
+    
+    setTimeout(() => {
+        submitBtn.innerHTML = originalText;
+    }, 2000);
+    
+    // Create confetti effect
+    createConfetti();
+}
+
+/* GUESTBOOK - DESKTOP */
+function saveDesktopGuest(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById("desktopName").value;
+    const message = document.getElementById("desktopMessage").value;
+    
+    if (!name.trim() || !message.trim()) return;
+    
+    saveGuestToStorage(name, message);
+    
+    // Reset form
+    e.target.reset();
+    
+    // Reload guest list
+    loadGuest("desktopGuestList");
+    
+    // Show success message
+    const submitBtn = e.target.querySelector(".btn");
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-check"></i> Terkirim!';
+    
+    setTimeout(() => {
+        submitBtn.innerHTML = originalText;
+    }, 2000);
+    
+    // Create confetti effect
+    createConfetti();
+}
+
+// Common guest storage function
+function saveGuestToStorage(name, message) {
+    // Get existing guests
+    let guests = JSON.parse(localStorage.getItem("guests") || "[]");
+    
+    // Add new guest at beginning
+    guests.unshift({
+        n: name,
+        m: message,
+        date: new Date().toLocaleDateString("id-ID", {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        })
+    });
+    
+    // Keep only last 30 messages
+    if (guests.length > 30) {
+        guests = guests.slice(0, 30);
+    }
+    
+    // Save to localStorage
+    localStorage.setItem("guests", JSON.stringify(guests));
+}
+
+// Load guest list
+function loadGuest(elementId) {
+    const guests = JSON.parse(localStorage.getItem("guests") || "[]");
+    const guestList = document.getElementById(elementId);
+    
+    if (!guestList) return;
+    
+    guestList.innerHTML = guests.map(guest => `
+        <div class="guest ${elementId === 'desktopGuestList' ? 'desktop-guest' : ''}">
+            <b>${guest.n}</b>
+            <span style="float:right; font-size:0.8rem; color:#aaa;">${guest.date || ''}</span>
+            <div style="margin-top:5px;">${guest.m}</div>
+        </div>
+    `).join("");
+}
+
+// Load guests on page load
+window.addEventListener('load', function() {
+    loadGuest("guestList");
+    loadGuest("desktopGuestList");
+});
+
+/* FLOATING HEARTS ANIMATION */
+function createFloatingHearts() {
+    const colors = ["#8b5e3c", "#a87c4d", "#c9a77d", "#e8b48c"];
+    
+    for (let i = 0; i < 15; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "❤";
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.top = `${Math.random() * 100}%`;
+        heart.style.fontSize = `${Math.random() * 15 + 15}px`;
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.opacity = Math.random() * 0.5 + 0.3;
+        
+        document.body.appendChild(heart);
+        
+        // Animate heart
+        gsap.to(heart, {
+            y: `+=${Math.random() * 100 + 50}`,
+            x: `+=${Math.random() * 40 - 20}`,
+            rotation: Math.random() * 360,
+            duration: Math.random() * 10 + 10,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+        });
+    }
+}
+
+/* CONFETTI EFFECT */
+function createConfetti() {
+    const confettiCount = 30;
+    const colors = ["#8b5e3c", "#a87c4d", "#c9a77d", "#f5efe6"];
+    
+    for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("floating-heart");
+        confetti.innerHTML = ["❤", "❦", "✿", "🌸", "🎉"][Math.floor(Math.random() * 5)];
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.fontSize = `${Math.random() * 15 + 10}px`;
+        confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        document.body.appendChild(confetti);
+        
+        // Animate confetti
+        gsap.to(confetti, {
+            y: 800,
+            x: Math.random() * 200 - 100,
+            rotation: Math.random() * 720,
+            duration: Math.random() * 2 + 1,
+            opacity: 0,
+            ease: "power2.out",
+            onComplete: () => confetti.remove()
+        });
+    }
+}
+
+/* HOVER EFFECTS FOR GALLERY */
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile gallery
+    document.querySelectorAll(".gallery img").forEach(img => {
+        img.addEventListener("mouseenter", function() {
+            gsap.to(this, {
+                scale: 1.05,
+                duration: 0.3,
+                boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+                zIndex: 10
+            });
+        });
+        
+        img.addEventListener("mouseleave", function() {
+            gsap.to(this, {
+                scale: 1,
+                duration: 0.3,
+                boxShadow: "0 10px 25px rgba(0,0,0,0.15)",
+                zIndex: 1
+            });
+        });
+    });
+    
+    // Desktop gallery
+    document.querySelectorAll(".desktop-gallery-grid img").forEach(img => {
+        img.addEventListener("mouseenter", function() {
+            gsap.to(this, {
+                scale: 1.08,
+                duration: 0.3,
+                boxShadow: "0 25px 50px rgba(0,0,0,0.4)",
+                zIndex: 10
+            });
+        });
+        
+        img.addEventListener("mouseleave", function() {
+            gsap.to(this, {
+                scale: 1,
+                duration: 0.3,
+                boxShadow: "0 10px 25px rgba(0,0,0,0.15)",
+                zIndex: 1
+            });
+        });
+    });
+});
+
+// Initialize based on current screen size
+if (window.innerWidth >= 768) {
+    document.getElementById('reelsFrame').style.display = 'none';
+    document.getElementById('desktopLayout').style.display = 'grid';
+} else {
+    document.getElementById('reelsFrame').style.display = 'block';
+    document.getElementById('desktopLayout').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
